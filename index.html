@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMC Moderno</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:420px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    color:white;
+    animation: fadeIn 1s ease;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background: #fff;
+    color:#333;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.resultado{
+    margin-top:20px;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    font-weight:500;
+    opacity:0;
+    transform:translateY(10px);
+    transition:0.5s;
+}
+
+.resultado.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Cores por classificação */
+.baixo{ background:#3498db; }
+.normal{ background:#2ecc71; }
+.sobre{ background:#f1c40f; color:#333; }
+.obeso{ background:#e74c3c; }
+
+@media(max-width:480px){
+    .card{
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Calculadora de IMC</h2>
+
+    <div class="input-group">
+        <input type="text" id="nome" placeholder="Seu nome">
+    </div>
+
+    <div class="input-group">
+        <input type="number" id="idade" placeholder="Sua idade">
+    </div>
+
+    <div class="input-group">
+        <input type="number" id="peso" placeholder="Peso (kg)">
+    </div>
+
+    <div class="input-group">
+        <input type="number" step="0.01" id="altura" placeholder="Altura (m) Ex: 1.75">
+    </div>
+
+    <button onclick="calcularIMC()">Calcular</button>
+
+    <div id="resultado" class="resultado"></div>
+</div>
+
+<script>
+function calcularIMC(){
+    let nome = document.getElementById("nome").value;
+    let idade = document.getElementById("idade").value;
+    let peso = parseFloat(document.getElementById("peso").value);
+    let altura = parseFloat(document.getElementById("altura").value);
+    let resultado = document.getElementById("resultado");
+
+    if(nome === "" || idade === "" || isNaN(peso) || isNaN(altura) || altura <= 0){
+        resultado.className = "resultado show obeso";
+        resultado.innerHTML = "⚠️ Preencha todos os campos corretamente!";
+        return;
+    }
+
+    let imc = peso / (altura * altura);
+    let classificacao = "";
+    let frase = "";
+    let classe = "";
+
+    if(imc < 18.5){
+        classificacao = "Baixo Peso";
+        frase = "Seu corpo precisa de mais energia. Que tal procurar um profissional para orientação?";
+        classe = "baixo";
+    }
+    else if(imc < 24.9){
+        classificacao = "Peso Normal";
+        frase = "Parabéns! Continue mantendo hábitos saudáveis 👏";
+        classe = "normal";
+    }
+    else if(imc < 29.9){
+        classificacao = "Sobrepeso";
+        frase = "Pequenas mudanças na rotina podem trazer grandes resultados 💪";
+        classe = "sobre";
+    }
+    else{
+        classificacao = "Obesidade";
+        frase = "Sua saúde é prioridade! Procure acompanhamento profissional ❤️";
+        classe = "obeso";
+    }
+
+    resultado.className = "resultado show " + classe;
+    resultado.innerHTML = `
+        <strong>${nome}</strong>, ${idade} anos<br><br>
+        Seu IMC é <strong>${imc.toFixed(2)}</strong><br>
+        Classificação: <strong>${classificacao}</strong><br><br>
+        ${frase}
+    `;
+}
+</script>
+
+</body>
+</html>
